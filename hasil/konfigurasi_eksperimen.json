@@ -1,0 +1,127 @@
+{
+  "dataset": "https://raw.githubusercontent.com/ksnugroho/klasifikasi-spam-sms/master/data/dataset_sms_spam_v1.csv",
+  "random_state": 42,
+  "jumlah_data": {
+    "bersih": 1136,
+    "latih": 908,
+    "uji": 228
+  },
+  "pembagian_data": "stratified 80:20, shuffle=True",
+  "validasi_tuning": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "validasi_kestabilan": "RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)",
+  "validasi_threshold": "StratifiedKFold(n_splits=5, shuffle=True, random_state=43)",
+  "metrik_utama": "F1-score kelas spam",
+  "ekstraksi_fitur": "TfidfVectorizer() default (unigram), di dalam Pipeline",
+  "ruang_parameter": {
+    "Logistic Regression": {
+      "clf__C": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100,
+        1000
+      ]
+    },
+    "Multinomial Naive Bayes": {
+      "clf__alpha": [
+        0.01,
+        0.1,
+        0.5,
+        1,
+        2,
+        5,
+        10
+      ]
+    },
+    "Linear SVM": {
+      "clf__C": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ]
+    },
+    "Random Forest": {
+      "clf__n_estimators": [
+        100,
+        200
+      ],
+      "clf__max_depth": [
+        null,
+        30
+      ],
+      "clf__min_samples_leaf": [
+        1,
+        2
+      ]
+    },
+    "SGD Classifier": {
+      "clf__loss": [
+        "hinge",
+        "log_loss",
+        "modified_huber"
+      ],
+      "clf__alpha": [
+        1e-06,
+        1e-05,
+        0.0001,
+        0.001
+      ]
+    },
+    "Complement Naive Bayes": {
+      "clf__alpha": [
+        0.01,
+        0.1,
+        0.5,
+        1,
+        2,
+        5,
+        10
+      ]
+    }
+  },
+  "parameter_terbaik": {
+    "Logistic Regression": {
+      "clf__C": 100
+    },
+    "Multinomial Naive Bayes": {
+      "clf__alpha": 0.1
+    },
+    "Linear SVM": {
+      "clf__C": 1
+    },
+    "Random Forest": {
+      "clf__max_depth": null,
+      "clf__min_samples_leaf": 1,
+      "clf__n_estimators": 200
+    },
+    "SGD Classifier": {
+      "clf__alpha": 1e-05,
+      "clf__loss": "log_loss"
+    },
+    "Complement Naive Bayes": {
+      "clf__alpha": 0.1
+    }
+  },
+  "model_tambahan": [
+    "SGD Classifier",
+    "Complement Naive Bayes"
+  ],
+  "aturan_pemilihan": "F1 rata-rata tertinggi; dalam 1 simpangan baku dipilih yang paling sederhana (tanpa fitur tambahan, model tunggal sebelum ensemble, lalu F1 tertinggi)",
+  "konfigurasi_final": {
+    "model": "Linear SVM",
+    "fitur_tambahan": false,
+    "metode_skor": "decision_function",
+    "threshold": -0.06728543531485924
+  },
+  "evaluasi_data_uji": "ditunda sampai pengumpulan akhir",
+  "versi_pustaka": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0"
+  }
+}

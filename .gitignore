@@ -1,0 +1,12 @@
+# Catatan dan berkas pribadi (tidak diunggah)
+docs/
+lanjutan_milestone2_5Des_sarah.ipynb
+lanjutan_milestone2_elvis.ipynb
+laporan_milestone1_uts.docx
+laporan_milestone2_sarah.docx
+laporan_milstone1_UTS.ipynb
+
+# Berkas sementara Word dan Jupyter
+~$*
+~WRL*.tmp
+.ipynb_checkpoints/

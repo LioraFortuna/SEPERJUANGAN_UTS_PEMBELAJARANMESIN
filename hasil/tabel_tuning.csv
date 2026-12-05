@@ -1,0 +1,7 @@
+model,peran,F1 CV terbaik,std F1 pada konfigurasi terbaik,waktu fit rata-rata/fold (detik),parameter terbaik
+Logistic Regression,model Milestone 1,0.9684178463744761,0.016946491541507878,0.18304190635681153,{'clf__C': 100}
+SGD Classifier,model tambahan,0.9683567929957885,0.014548013807687884,0.03852014541625977,"{'clf__alpha': 1e-05, 'clf__loss': 'log_loss'}"
+Linear SVM,model Milestone 1,0.965182853254586,0.016944622169518305,0.12398738861083984,{'clf__C': 1}
+Random Forest,model Milestone 1,0.9645951396158358,0.013293304387560378,3.7607163429260253,"{'clf__max_depth': None, 'clf__min_samples_leaf': 1, 'clf__n_estimators': 200}"
+Complement Naive Bayes,model tambahan,0.9542067526816105,0.011086654101473664,0.03951792716979981,{'clf__alpha': 0.1}
+Multinomial Naive Bayes,model Milestone 1,0.9511781035903304,0.012064130226470163,0.20201802253723145,{'clf__alpha': 0.1}
