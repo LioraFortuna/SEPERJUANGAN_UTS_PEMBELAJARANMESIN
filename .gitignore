@@ -10,3 +10,7 @@ laporan_milstone1_UTS.ipynb
 ~$*
 ~WRL*.tmp
 .ipynb_checkpoints/
+
+# Dokumen laporan (tidak diunggah)
+*.docx
+*.pdf
